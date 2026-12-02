@@ -94,3 +94,38 @@ sudo chmod +x /etc/rc.local
     copytruncate
 }
 ```
+
+## As a systemd service
+
+```rc.local``` can be a bit flaky on rpi, so this is systemd service config
+
+### /etc/systemd/system/rower-ftms.service
+
+```ini
+[Unit]
+Description=Waterrower S4 to BT bridge
+After=multi-user.target
+
+[Service]
+Type=idle
+User=paul
+ExecStart=/home/<YOUR USER>/rower-ftms/target/release/rower-ftms
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+
+```sh
+> sudo systemctl daemon-reload      # reload systemd service definitions
+> sudo systemctl start rower-ftms   # run the service
+> sudo systemctl enable rower-ftms  # run at startup
+> sudo journalctl -u rower-ftms     # see the log
+```
+
+You should see something like:
+
+```sh
+Dec 02 11:28:15 rower rower-ftms[1478]: FTMS advertising on hci0
+Dec 02 11:28:15 rower rower-ftms[1478]: S4 connected: /dev/ttyACM0
+```
