@@ -4,8 +4,13 @@ This is a standalone Rust program for a WaterRower S4 USB monitor. It sends FTMS
 rower data over Bluetooth LE via Linux BlueZ; started out based on the rowbridge.py
 from here: https://github.com/intecsys/rowbox
 
-I didn't want all the bells and whistles, jsut a reliable replacement for the terrible
+I didn't want all the bells and whistles, just a reliable replacement for the terrible
 S4 CommModule which WaterRower sell for £100. This costs about £10.
+
+App | Description
+-- | --
+Water Rower | Seen working on Adnroid
+KinoMap | Seen working on Android
 
 The program discovers the S4 by USB ID `04d8:000a`, checks the S4 handshake,
 and retries after disconnects. That USB ID is not unique to WaterRower, so
