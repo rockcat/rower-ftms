@@ -57,18 +57,13 @@ non-root installation needs appropriate serial-device and D-Bus permissions.
 Stop any existing Rowbox bridge first: two programs cannot share the same S4
 serial port or necessarily advertise simultaneously.
 
-Use `--port /dev/ttyACM0` to override USB detection (also useful with the
-simulator) and `--adapter hci0` to choose a BlueZ adapter explicitly. Without
-an override BlueZ's default adapter is used. If multiple USB devices match,
-the program waits for an explicit port rather than picking one arbitrarily.
-If the Bluetooth daemon or adapter is unavailable at startup the program
-exits with an error; a service manager can restart it.
+- Use `--port /dev/ttyACM0` to override USB detection
+- Use `--adapter hci0` to choose a BlueZ adapter explicitly. Without
+an override BlueZ's default adapter is used. 
 
-For simulator testing, run `python3 ../s4sim.py /tmp/s4sim` in a separate
-terminal and start the bridge with `--port /tmp/s4sim`. `cargo test --locked`
-also exercises the serial connection against this simulator and requires
-`python3`. Tests of BLE advertising and client compatibility require a real
-Bluetooth adapter and fitness app.
+If multiple USB devices match, the program waits for an explicit port rather 
+than picking one arbitrarily. If the Bluetooth daemon or adapter is unavailable 
+at startup the program exits with an error; a service manager can restart it.
 
 ## Auto start
 
